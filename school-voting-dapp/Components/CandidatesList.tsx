@@ -7,8 +7,9 @@ import {
   useWaitForTransactionReceipt,
 } from "wagmi";
 import { votingAbi, votingContractAddress } from "@/src/contract";
+import { useEffect } from "react";
 
-const POST_ID = 0n;
+const POST_ID = 3n;
 
 export default function CandidatesList() {
   const { isConnected } = useAccount();
@@ -43,6 +44,7 @@ const {
     data: hash,
     isPending,
     writeContract,
+    error: voteError
   } = useWriteContract();
 
   const { isLoading: isConfirming, isSuccess } =
@@ -50,16 +52,18 @@ const {
       hash,
     });
 
-  async function handleVote(candidateId: bigint) {
+   function handleVote(candidateId: bigint) {
     writeContract({
       address: votingContractAddress,
       abi: votingAbi,
       functionName: "vote",
       args: [POST_ID, candidateId],
+      chainId: 31337,
     });
   }
 console.log("Post Error:", postError);
 console.log("Candidates Error:", candidatesError);
+console.log("voteError:", voteError);
 
 if (postError || candidatesError) {
   return (
@@ -83,6 +87,9 @@ console.log("Candidates:", candidates);
           {postName}
         </h3>
       </div>
+      {candidates?.length === 0 && (
+  <p className="text-slate-400">No candidates found for this post.</p>
+)}
 
       {candidates?.map((candidate) => (
         <div
@@ -121,18 +128,12 @@ console.log("Candidates:", candidates);
           </button>
         </div>
       ))}
-
-      {isSuccess && (
-        <button
-          onClick={() => {
-            refetchPostName();
-            refetchCandidates();
-          }}
-          className="w-full rounded-xl border border-slate-700 px-4 py-3 font-semibold text-slate-200 transition hover:bg-slate-900"
-        >
-          Refresh results
-        </button>
-      )}
+     useEffect(() => {
+  if (isSuccess) {
+    refetchCandidates();
+    refetchPostName();
+  }
+}, [isSuccess, refetchCandidates, refetchPostName]);
     </div>
   );
 }

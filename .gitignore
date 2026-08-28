@@ -7,8 +7,7 @@ out/
 /broadcast/*/31337/
 /broadcast/**/dry-run/
 
-# Docs
-docs/
+
 
 # Dotenv file
 .env
@@ -23,15 +22,17 @@ coverage
 cache
 broadcast
 
-school-voting-dapp/node_modules
-school-voting-dapp/.next
-school-voting-dapp/.env
-school-voting-dapp/.env.local
-test
-README.md
+
+
+
+
+broadcast/
+cache/
+school-voting-dapp/
+zkout/
+install
+install.log
 foundry.lock
-foundry.toml
-openzeppelin-contracts
-VoteFor.sol
-DeployVoteFor.s.sol
-lib\forge-std
+.vscode/
+foundryup-zksync
+lib/forge-std

@@ -1,5 +1,5 @@
 export const votingContractAddress =
-  "0x663f3ad617193148711d28f5334ee4ed07016602" as const;
+  "0x8464135c8f25da09e49bc8782676a84730c318bc" as const;
 
 export const votingAbi = [
   {
@@ -187,5 +187,12 @@ export const votingAbi = [
     stateMutability: "view",
     inputs: [],
     outputs: [{ type: "bytes32" }],
+  },
+  {
+    type:"function",
+    name:"getPostsCount",
+    stateMutability:"view",
+    inputs:[],
+    outputs:[{type: "uint256" }],
   },
 ] as const;
