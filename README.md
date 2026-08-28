@@ -503,7 +503,7 @@ forge --version
 Clone the repository:
 
 ```bash
-git clone <YOUR_REPOSITORY_URL>
+git clone <https://github.com/muyimbidinormal/Electra-A-Smart-Contract-Voting-System.git>
 cd electra
 ```
 
@@ -795,3 +795,4 @@ Developed by **Forin Tech Solutions**
 **Creator:** Muyimbi Di Normal
 
 ---
+# Electra-A-Smart-Contract-Voting-System
