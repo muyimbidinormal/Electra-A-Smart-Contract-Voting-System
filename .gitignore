@@ -35,4 +35,4 @@ install.log
 foundry.lock
 .vscode/
 foundryup-zksync
-lib/forge-std
+lib/
